@@ -4,16 +4,15 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>全网资源搜索</title>
-    <meta name="description" content="高效搜索全网资源的工具" />
+    <title>PanSou 盘搜 · 网盘资源搜索</title>
+    <meta name="description" content="在盘搜搜索多个网盘与公开链接，按资源类型筛选结果。" />
 
     <!-- PWA Meta Tags -->
-    <meta name="theme-color" content="#dbeafe" />
-    <meta name="theme-color" content="#1f2937" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#c2eaff" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="light-content" />
-    <meta name="apple-mobile-web-app-title" content="全网资源搜索" />
+    <meta name="apple-mobile-web-app-title" content="盘搜" />
 
     <!-- Manifest -->
     <link rel="manifest" href="/manifest.json" />
@@ -29,8 +28,8 @@
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
 
-    <script>
-      if ('serviceWorker' in navigator) {
+    <script type="module">
+      if (import.meta.env.PROD && 'serviceWorker' in navigator) {
         window.addEventListener('load', async () => {
           try {
             const registration = await navigator.serviceWorker.register('/sw.js', {

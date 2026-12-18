@@ -13,24 +13,24 @@ export const useTheme = () => {
 export const ThemeProvider = ({ children }) => {
   const [isDark, setIsDark] = useState(() => {
     // 检查本地存储中的主题设置
-    const saved = localStorage.getItem('theme')
-    if (saved) {
-      return saved === 'dark'
+    try {
+      const saved = localStorage.getItem('theme')
+      if (saved) return saved === 'dark'
+    } catch {
+      // Follow the system theme when storage is disabled.
     }
     // 检查系统主题偏好
     return window.matchMedia('(prefers-color-scheme: dark)').matches
   })
 
   useEffect(() => {
-    // 更新文档类名
-    if (isDark) {
-      document.documentElement.classList.add('dark')
-    } else {
-      document.documentElement.classList.remove('dark')
+    document.documentElement.classList.toggle('dark', isDark)
+    document.querySelector('meta[name="theme-color"]').content = isDark ? '#142746' : '#c2eaff'
+    try {
+      localStorage.setItem('theme', isDark ? 'dark' : 'light')
+    } catch {
+      // The selected theme still applies in this tab.
     }
-    
-    // 保存到本地存储
-    localStorage.setItem('theme', isDark ? 'dark' : 'light')
   }, [isDark])
 
   const toggleTheme = () => {

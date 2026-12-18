@@ -1,72 +1,61 @@
-import React from 'react'
-import { Search, SlidersHorizontal } from 'lucide-react'
+import { useRef } from 'react'
+import { ChevronDown, Layers, Search, X } from 'lucide-react'
+import { cloud } from '../cloudTypes'
 
-const SearchForm = ({ onSearch, isLoading, selectedCloudTypes, keyword, onKeywordChange, onOpenSettings }) => {
-  const submitSearch = (e) => {
-    e.preventDefault()
-    e.stopPropagation()
-    if (!keyword.trim() || isLoading) return
+const suggestions = ['庆余年', '凡人修仙传', '周杰伦', '英语四级', '4K 壁纸']
 
-    onSearch({
-      kw: keyword.trim(),
-      cloud_types: selectedCloudTypes.length > 0 ? selectedCloudTypes : undefined
-    })
-  }
-
+function HeroTitle() {
   return (
-    <div className="w-full max-w-4xl mx-auto">
-      <form onSubmit={submitSearch} className="space-y-4">
-        <label htmlFor="search-input" className="sr-only">
-          搜索关键字
-        </label>
-
-        <div className="glass-card rounded-2xl p-2 sm:p-2.5">
-          <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">
-            <div className="relative flex-1">
-              <Search className="w-5 h-5 text-slate-400 dark:text-slate-500 absolute left-4 top-1/2 -translate-y-1/2" aria-hidden="true" />
-              <input
-                id="search-input"
-                type="text"
-                value={keyword}
-                onChange={(e) => onKeywordChange(e.target.value)}
-                placeholder="输入关键字，搜索网盘资源"
-                className="w-full min-h-[52px] rounded-xl border border-slate-200/80 dark:border-slate-700 bg-white/95 dark:bg-slate-900 px-12 pr-4 text-base text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
-                disabled={isLoading}
-                autoComplete="off"
-              />
-            </div>
-
-            <button
-              type="submit"
-              disabled={!keyword.trim() || isLoading}
-              className="brand-button min-w-[120px] px-5 text-sm sm:text-base font-semibold cursor-pointer"
-            >
-              <span className="inline-flex items-center justify-center gap-2">
-                <Search className="w-4 h-4" aria-hidden="true" />
-                {isLoading ? '搜索中...' : '立即搜索'}
-              </span>
-            </button>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <button
-            type="button"
-            onClick={onOpenSettings}
-            className="soft-button px-3 sm:px-4 text-sm text-slate-600 dark:text-slate-300 bg-white/70 dark:bg-slate-800/60 hover:bg-white dark:hover:bg-slate-800 cursor-pointer inline-flex items-center gap-2"
-            aria-label="打开筛选设置"
-          >
-            <SlidersHorizontal className="w-4 h-4" aria-hidden="true" />
-            筛选设置
-          </button>
-
-          <p className="text-sm text-slate-600 dark:text-slate-300">
-            {selectedCloudTypes.length > 0 ? `已筛选 ${selectedCloudTypes.length} 种资源类型` : '未设置筛选，将搜索所有类型'}
-          </p>
-        </div>
-      </form>
+    <div className="headline">
+      <h1>全网资源，<span>一搜即达
+        <svg viewBox="0 0 230 15" aria-hidden="true">
+          <path d="M2 13Q104 -7 224 7Q230 9 226 12Q137 4 2 15Z" fill="currentColor" />
+        </svg>
+      </span></h1>
+      <svg className="flight" viewBox="0 0 220 112" fill="none" aria-hidden="true">
+        <path d="M4 101C73 107 116 57 82 50C49 43 61 118 152 50" stroke="currentColor" strokeWidth="2" strokeDasharray="5 7" strokeLinecap="round" />
+        <path d="M122 22 215 5 175 70 154 41Z" fill="#fff" />
+        <path d="M154 41 215 5 148 35 147 58Z" fill="#99c2f8" />
+        <path d="M147 58 154 41 161 51Z" fill="#649ce8" />
+        <path d="M154 41 215 5 175 70Z" fill="#e6f3ff" />
+      </svg>
+      <p>聚合多平台网盘与磁力链接，轻松找到你想要的资源</p>
     </div>
   )
 }
 
-export default SearchForm
+export default function SearchForm({ compact, types, keyword, onChange, onFilter, onSearch }) {
+  const input = useRef(null)
+  const scope = !types.length ? '全部类型' : types.length === 1 ? cloud(types[0]).name : '已选 ' + types.length + ' 项'
+
+  function submit(event) {
+    event.preventDefault()
+    if (!keyword.trim()) return input.current.focus()
+    input.current.blur()
+    onSearch(keyword)
+  }
+
+  return (
+    <section className="hero" aria-label="网盘资源搜索">
+      {!compact && <HeroTitle />}
+      <form className="search-bar" role="search" onSubmit={submit}>
+        <button type="button" onClick={onFilter} className={'scope' + (types.length ? ' selected' : '')}
+          aria-haspopup="dialog" aria-label={'筛选资源类型，' + scope}>
+          <Layers size={19} /><span>{scope}</span><ChevronDown size={16} />
+        </button>
+        <input ref={input} type="text" enterKeyHint="search" autoComplete="off"
+          value={keyword} aria-label="搜索关键词" placeholder="输入关键词搜索资源…"
+          onChange={e => onChange(e.target.value)} />
+        {keyword && <button type="button" aria-label="清空关键词" className="icon-btn"
+          onClick={() => { onChange(''); input.current.focus() }}><X size={18} /></button>}
+        <button className="brand-button submit" aria-label="搜索"><Search size={21} /><span>搜索</span></button>
+      </form>
+      {!compact && (
+        <div className="suggestions">
+          <span>试试搜</span>
+          {suggestions.map(term => <button key={term} onClick={() => onSearch(term)}>{term}</button>)}
+        </div>
+      )}
+    </section>
+  )
+}

@@ -6,8 +6,11 @@ const PWAInstallPrompt = () => {
   const [showPrompt, setShowPrompt] = useState(false)
 
   useEffect(() => {
-    const dismissed = localStorage.getItem('pwa-prompt-dismissed')
-    if (dismissed) return
+    try {
+      if (localStorage.getItem('pwa-prompt-dismissed')) return
+    } catch {
+      return
+    }
 
     const handler = (e) => {
       e.preventDefault()
@@ -29,7 +32,11 @@ const PWAInstallPrompt = () => {
 
   const handleDismiss = () => {
     setShowPrompt(false)
-    localStorage.setItem('pwa-prompt-dismissed', 'true')
+    try {
+      localStorage.setItem('pwa-prompt-dismissed', 'true')
+    } catch {
+      // Already hidden for the current session.
+    }
   }
 
   if (!showPrompt) return null

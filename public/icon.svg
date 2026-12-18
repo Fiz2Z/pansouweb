@@ -1,33 +1,13 @@
-<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!-- 背景圆形 -->
-  <circle cx="256" cy="256" r="240" fill="url(#gradient)" stroke="url(#borderGradient)" stroke-width="8"/>
-  
-  <!-- 中心圆 -->
-  <circle cx="256" cy="256" r="60" stroke="white" stroke-width="16"/>
-  
-  <!-- 放射线 -->
-  <g stroke="white" stroke-width="16" stroke-linecap="round">
-    <path d="M256 40v120M256 352v120M108.22 108.22l84.85 84.85M318.93 318.93l84.85 84.85M40 256h120M352 256h120M108.22 403.78l84.85-84.85M318.93 193.07l84.85-84.85"/>
-  </g>
-  
-  <!-- 装饰圆点 -->
-  <g fill="white" opacity="0.8">
-    <circle cx="156" cy="156" r="8"/>
-    <circle cx="356" cy="356" r="8"/>
-    <circle cx="356" cy="156" r="8"/>
-    <circle cx="156" cy="356" r="8"/>
-  </g>
-
-  <!-- 渐变定义 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
   <defs>
-    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#3B82F6"/>
-      <stop offset="50%" style="stop-color:#8B5CF6"/>
-      <stop offset="100%" style="stop-color:#4F46E5"/>
-    </linearGradient>
-    <linearGradient id="borderGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#60A5FA"/>
-      <stop offset="100%" style="stop-color:#A78BFA"/>
+    <linearGradient id="sky" x1="10" y1="5" x2="35" y2="41" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#26b6ff"/>
+      <stop offset="1" stop-color="#1855ef"/>
     </linearGradient>
   </defs>
+  <path fill="url(#sky)" d="M13 39a12 12 0 0 1-2-23.8 14 14 0 0 1 27 2.2A11 11 0 0 1 36 39z"/>
+  <g stroke="white" stroke-width="4" stroke-linecap="round">
+    <circle cx="23" cy="23" r="7.6"/>
+    <path d="m29 29 6 6"/>
+  </g>
 </svg>

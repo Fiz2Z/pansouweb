@@ -1,16 +1,37 @@
-import React from 'react'
+import { useEffect, useState } from 'react'
+import { checkApiHealth } from '../services/api'
 
-const Footer = () => {
+export default function Footer() {
+  const [status, setStatus] = useState('checking')
+
+  useEffect(() => {
+    let controller
+    async function check() {
+      if (document.hidden) return
+      controller?.abort()
+      controller = new AbortController()
+      const { signal } = controller
+      const online = await checkApiHealth(signal).catch(() => false)
+      if (!signal.aborted) setStatus(online ? 'online' : 'offline')
+    }
+
+    check()
+    document.addEventListener('visibilitychange', check)
+    window.addEventListener('online', check)
+    return () => {
+      controller?.abort()
+      document.removeEventListener('visibilitychange', check)
+      window.removeEventListener('online', check)
+    }
+  }, [])
+
   return (
-    <footer className="px-4 pb-4 sm:px-5 lg:px-6 mt-2">
-      <div className="max-w-6xl mx-auto glass-card rounded-2xl px-4 sm:px-5 py-3">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1.5 sm:gap-3">
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">盘搜 · 全网资源聚合搜索</p>
-          <p className="text-xs text-slate-500 dark:text-slate-400">轻量、响应式的资源搜索界面</p>
-        </div>
-      </div>
+    <footer className="site-footer wrap">
+      <a href="https://github.com/fish2018/pansou" target="_blank" rel="noreferrer">Powered by PanSou</a>
+      <p>仅提供公开资源的搜索服务，不存储任何文件</p>
+      <span className={'health ' + status}>
+        {{ checking: '连接中', online: '服务正常', offline: '服务未连接' }[status]}
+      </span>
     </footer>
   )
 }
-
-export default Footer

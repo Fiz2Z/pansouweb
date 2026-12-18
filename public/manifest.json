@@ -1,12 +1,11 @@
 {
-  "name": "全网资源搜索",
-  "short_name": "全网资源搜索",
+  "name": "PanSou 盘搜",
+  "short_name": "盘搜",
   "description": "全网资源搜索工具",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#dbeafe",
-  "theme_color": "#dbeafe",
-  "orientation": "portrait-primary",
+  "background_color": "#f8faff",
+  "theme_color": "#c2eaff",
   "categories": ["utilities", "productivity"],
   "icons": [
     {

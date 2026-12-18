@@ -1,6 +1,6 @@
 const CACHE_PREFIX = 'netdisk-search'
-const STATIC_CACHE_NAME = `${CACHE_PREFIX}-static-v2`
-const APP_SHELL_URLS = ['/', '/manifest.json', '/icon.svg']
+const STATIC_CACHE_NAME = `${CACHE_PREFIX}-static-v3`
+const APP_SHELL_URLS = ['/', '/manifest.json', '/icon.svg', '/meadow.webp', '/topics.webp']
 const STATIC_REQUEST_DESTINATIONS = new Set(['style', 'script', 'image', 'font'])
 
 const isCacheableResponse = (response) => response && response.ok
